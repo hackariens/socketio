@@ -43,7 +43,7 @@ Edit .env with .env.example
 ## Launch
 
 ``` sh
-task socketio:exec
+task exec
 ```
 
 ## Author

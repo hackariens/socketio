@@ -59,7 +59,7 @@ tasks:
     cmds:
     - task: default
 
-  socketio:getpull-image:
+  getpull-image:
     desc: "Télécharge les images Docker définies dans le docker-compose.yml"
     silent: true
     cmds:
@@ -67,7 +67,7 @@ tasks:
       vars:
         COMPOSE_FILE: "{{.DOCKERCOMPOSEFILE}}"
 
-  socketio:deploy:
+  deploy:
     desc: "Déploie les stacks Docker définies dans les fichiers docker-compose"
     silent: true
     cmds:
@@ -76,7 +76,7 @@ tasks:
         COMPOSE_FILE: "{{.DOCKERCOMPOSEFILE}}"
         STACK_NAME: "{{.STACK_NAME}}"
 
-  socketio:waiting:
+  waiting:
     desc: "Attend que les services soient opérationnels"
     silent: true
     cmds:
@@ -85,7 +85,7 @@ tasks:
         CONTAINERS: "www"
         STACK_NAME: "{{.STACK_NAME}}"
 
-  socketio:ls:
+  ls:
     desc: "Liste les stacks et services Docker"
     silent: true
     cmds:
@@ -93,20 +93,31 @@ tasks:
       vars:
         STACK_NAME: "{{.STACK_NAME}}"
 
-  socketio:exec:
+  exec:
     desc: "Exécute une commande dans un conteneur en cours d'exécution"
     silent: true
     cmds:
-    - task: socketio:getpull-image
-    - task: socketio:deploy
-    - task: socketio:waiting
-    - task: socketio:ls
+    - task: getpull-image
+    - task: deploy
+    - task: waiting
+    - task: ls
 
-  socketio:bash:
-    desc: "Ouvre un shell bash dans le conteneur www"
+  shell:
+    desc: "Ouvre un shell shell dans le conteneur www"
     silent: true
     cmds:
     - task: docker:stack:shell
       vars:
         STACK_NAME: "socketio"
         SERVICE_NAME: "www"
+  githooks:install:
+    desc: "Configure git to use the versioned .githooks directory"
+    cmds:
+    - git config core.hooksPath .githooks
+
+  remove:
+    desc: "Remove stack {{.PROJECT_NAME}}"
+    cmds:
+    - task: docker:stack:remove
+      vars:
+        STACK_NAME: "{{.PROJECT_NAME}}"
