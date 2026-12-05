@@ -1,6 +1,6 @@
 {
   "name": "@hackariens/socketio",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "description": "Nouveau projet sous socket.io",
   "scripts": {
     "release": "release-it"
@@ -17,7 +17,7 @@
   },
   "homepage": "https://github.com/hackariens/socketio#readme",
   "devDependencies": {
-    "cypress": "16.1.*",
+    "cypress": "16.5.*",
     "dotenv": "18.0.*",
     "jscpd": "5.4.*",
     "release-it": "21.1.*"
