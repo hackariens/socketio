@@ -1,6 +1,6 @@
 {
   "name": "@hackariens/socketio",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "description": "Nouveau projet sous socket.io",
   "scripts": {
     "release": "release-it"
